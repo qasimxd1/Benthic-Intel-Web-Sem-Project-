@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 // https://<github-username>.github.io/Benthic-Intel-Web-Sem-Project/
 export default defineConfig({
   plugins: [react()],
-  base: '/Benthic-Intel-Web-Sem-Project/',
+  base: '/Benthic-Intel-Web-Sem-Project-/',
   build: {
     outDir: 'dist',
     emptyOutDir: true,
