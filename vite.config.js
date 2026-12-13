@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 // project sites (https://<user>.github.io/<repo>/) and on custom domains.
 export default defineConfig({
   plugins: [react()],
-  base: './',
+  base: '/Benthic-Intel-Web-Sem-Project-',
   build: {
     outDir: 'dist',
     sourcemap: false,
