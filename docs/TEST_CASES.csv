@@ -1,0 +1,31 @@
+ID,Module,Test case,Steps,Expected result,Type,Result
+TC01,Routing,Home page loads with depth scroll,Open #/,Hero and depth scroll visible; no console errors,Functional,Not yet run
+TC02,Routing,Unknown route shows Page not found,Open #/nope,Page not found heading and Back to home button,Functional,Not yet run
+TC03,Routing,Deep link to a module,Open #/module/13,Submersible page loads with title and How it works,Functional,Not yet run
+TC04,Routing,Invalid module number,Open #/module/99,Page not found shown,Functional,Not yet run
+TC05,M1 Depth scroll,Depth increases as user scrolls,Scroll from top to bottom of depth track,Depth readout rises from 0 m to 10,935 m; zone label changes,Functional,Not yet run
+TC06,M1 Depth scroll,Frontier shown at bottom,Scroll to end,Unknown / Yet to Be Discovered panel appears,Functional,Not yet run
+TC07,M2 Basin matrix,Sort by biodiversity,Click Biodiversity header twice,Rows reorder; aria-sort updates,Functional,Not yet run
+TC08,M2 Basin matrix,Live data falls back,Go offline then open module,Sample data badge shown; table still filled,Error handling,Not yet run
+TC09,M3 Comparator,Compare mode pressure difference,Turn on compare; set A 500 m and B 6000 m,Pressure difference about 550 atm,Functional,Not yet run
+TC10,M5 Expedition logs,Add with invalid data is blocked,Submit empty form,Field errors shown; nothing saved,Validation,Not yet run
+TC11,M5 Expedition logs,Add valid record persists after reload,Add expedition; reload page,Record still listed,Persistence,Not yet run
+TC12,M5 Expedition logs,Delete asks for confirmation,Click delete then Cancel,Record kept,Functional,Not yet run
+TC13,M6 Sea level,Preset changes results,Click 2.0 m preset,Lead time shows 72 h; exposed totals rise,Functional,Not yet run
+TC14,M7 Dive hub,Clarity filter hides sites,Set minimum clarity to 20 m,Only sites with 20 m or more shown,Functional,Not yet run
+TC15,M7 Dive hub,Favourite persists in Context and localStorage,Save a favourite; reload,Star still filled,Persistence,Not yet run
+TC16,M8 Fishing ledger,Restricted zone flags catch,Save 5 kg in Sindh shelf,Entry marked Review,Functional,Not yet run
+TC17,M9 Policy tracker,Status filter,Choose Adopted,Only Kunming-Montreal card shown,Functional,Not yet run
+TC18,M10 Traceability,Invalid code rejected,Enter 12AB,Error message shown,Validation,Not yet run
+TC19,M10 Traceability,Sample code lookup,Click 8901234567890,Origin, handling and timeline shown,Functional,Not yet run
+TC20,M11 Biodiversity,Species change refetches,Choose Dugong,Map updates; badge shows Live or Sample,Functional,Not yet run
+TC21,M12 Citizen science,Future date rejected,Set date to a future day,Date error shown,Validation,Not yet run
+TC22,M12 Citizen science,Photo over 1 MB rejected,Attach 2 MB image,Photo error shown; no preview,Validation,Not yet run
+TC23,M13 Submersible,Hold to descend,Hold Descend button for 3 s,Depth rises about 1,800 m; encounter appears,Functional,Not yet run
+TC24,M13 Submersible,Hull warning appears deep,Descend to 10,000 m,Hull stress above 85 percent; red warning shown,Functional,Not yet run
+TC25,M14 Triage,Rule trace shown,Load Sample 1 and triage,Category Pollution, priority P1, department Marine Pollution Response Unit, rules listed,Functional,Not yet run
+TC26,M15 Pledges,Signing updates progress,Click Sign the pledge,Count rises by one; button shows Signed,Functional,Not yet run
+TC27,M16 PWA,Offline indicator changes,Use browser offline mode,Navbar badge shows Offline,Functional,Not yet run
+TC28,Responsive,Layout at 390 px,Open each module on mobile size,No horizontal scrolling; cards stack,Responsive,Not yet run
+TC29,Responsive,Layout at 768 px and 1366 px,Open home and module 6 at both sizes,Grid adapts without overlap,Responsive,Not yet run
+TC30,Accessibility,Keyboard reaches buttons,Tab through module 13,Focus outline visible on each control,Accessibility,Not yet run

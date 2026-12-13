@@ -1,0 +1,19 @@
+{
+  "name": "Benthic Intel: Marine Dynamics Hub",
+  "short_name": "Benthic Intel",
+  "description": "Ocean depth, sea-level risk, biodiversity and civic ocean tools. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#03060C",
+  "theme_color": "#0E6E7E",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
