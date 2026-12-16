@@ -5,12 +5,84 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Benthic Intel: Marine Dynamics Hub. Explore ocean depth, sea-level risk, marine biodiversity and civic ocean tools." />
     <meta name="theme-color" content="#0E6E7E" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/oceanic.css" />
     <title>Benthic Intel: Marine Dynamics Hub</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <a class="visually-hidden-focusable bi-skip" href="#main">Skip to main content</a>
+
+    <div class="d-flex flex-column min-vh-100" id="app">
+      <div id="app-nav"></div>
+      <main id="main" class="flex-grow-1" tabindex="-1"></main>
+      <footer class="mt-5 py-4 border-top border-info-subtle">
+        <div class="container small bi-muted d-flex flex-column flex-md-row justify-content-between gap-2">
+          <div>
+            Benthic Intel: Marine Dynamics Hub. Web Engineering (SEE6503), Lahore Garrison University.
+            <br />
+            Sample and reference data are approximate. All user records are dummy or test data.
+          </div>
+          <div class="d-flex gap-3">
+            <a href="#/about" class="text-info">Team and docs</a>
+            <a href="https://open-meteo.com" target="_blank" rel="noreferrer" class="text-info">Open-Meteo</a>
+            <a href="https://obis.org" target="_blank" rel="noreferrer" class="text-info">OBIS</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Shared confirmation dialog (ConfirmModal). Filled and shown by BI.ui.confirm(). -->
+    <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="confirm-title"></h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="confirm-body"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirm-ok">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plain classic scripts, loaded in dependency order. No modules, no build step, works from disk. -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/core/base.js"></script>
+    <script src="js/core/format.js"></script>
+    <script src="js/core/validators.js"></script>
+    <script src="js/core/ui.js"></script>
+    <script src="js/services/db.js"></script>
+    <script src="js/services/coastal-model.js"></script>
+    <script src="js/services/triage-engine.js"></script>
+    <script src="js/services/marine-api.js"></script>
+    <script src="js/services/obis-api.js"></script>
+    <script src="js/services/pwa.js"></script>
+    <script src="js/data/ocean-data.js"></script>
+    <script src="js/data/map-data.js"></script>
+    <script src="js/modules/m01-depth-scroll.js"></script>
+    <script src="js/modules/m02-basin-matrix.js"></script>
+    <script src="js/modules/m03-depth-comparator.js"></script>
+    <script src="js/modules/m04-mapping-matrix.js"></script>
+    <script src="js/modules/m05-expedition-logs.js"></script>
+    <script src="js/modules/m06-sea-level.js"></script>
+    <script src="js/modules/m07-dive-hub.js"></script>
+    <script src="js/modules/m08-fishing-ledger.js"></script>
+    <script src="js/modules/m09-policy-tracker.js"></script>
+    <script src="js/modules/m10-traceability.js"></script>
+    <script src="js/modules/m11-biodiversity-map.js"></script>
+    <script src="js/modules/m12-citizen-science.js"></script>
+    <script src="js/modules/m13-submersible.js"></script>
+    <script src="js/modules/m14-triage.js"></script>
+    <script src="js/modules/m15-pledges.js"></script>
+    <script src="js/modules/m16-pwa.js"></script>
+    <script src="js/modules/registry.js"></script>
+    <script src="js/pages/pages.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>

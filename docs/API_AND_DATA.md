@@ -1,14 +1,15 @@
-# APIs and Data Sources
+# APIs and data sources
 
-Benthic Intel is a front-end single-page application. It has no backend server and no database server.
+Benthic Intel is a client-side application. There is no backend server and no database server.
 
-| Source | Type | Used in | Key needed | Terms | Failure handling |
-|---|---|---|---|---|---|
-| Open-Meteo Marine API `https://marine-api.open-meteo.com/v1/marine` | Public REST (GET) | Module 2 (sea-surface temperature, wave height) | No | Free for non-commercial use | Falls back to the bundled mean temperature for that ocean; status badge shows "Live unavailable" |
-| OBIS API `https://api.obis.org/v3/occurrence` | Public REST (GET) | Module 11 (species sightings) | No | Open access | Falls back to bundled sample sightings; the badge reads "Sample data" |
-| Bundled JSON (`src/data/oceanData.js`) | Local data | Modules 1, 3, 4, 7, 8, 9, 15 and fallbacks | No | Compiled from public references (approximate) | Always available offline |
-| Browser localStorage | Browser storage | Units, favourites, pledges, followed areas, dive plan | No | Per device | Safe read/write; errors ignored |
-| Browser IndexedDB (`benthic-intel` v1) | Browser database | Expedition logs, sightings, catch ledger, triage reports, lookups | No | Per device | Clear error messages if unavailable |
+| Source | Type | Used in | Key | Failure handling |
+|---|---|---|---|---|
+| Open-Meteo Marine API `https://marine-api.open-meteo.com/v1/marine` | Public REST (GET) | Module 2 (sea-surface temperature) | No | Falls back to bundled mean temperature; badge shows "Live unavailable" |
+| OBIS API `https://api.obis.org/v3/occurrence` | Public REST (GET) | Module 11 (species sightings) | No | Falls back to bundled sample sightings; badge reads "Sample data" |
+| Bundled data (`js/data/ocean-data.js`) | Local JS | Modules 1, 3, 4, 7, 8, 9, 15 and fallbacks | No | Always available offline |
+| Map geometry (`js/data/map-data.js`) | Local JS, generated once from world-atlas land-110m with d3-geo | Modules 8 and 11 | No | Always available |
+| localStorage | Browser storage | Units, favourites, pledges, followed areas, dive plan | No | Safe read and write |
+| IndexedDB `benthic-intel` v1 | Browser database | Expedition logs, sightings, catch ledger, triage reports, lookups | No | Clear error messages |
 
 ## Example requests
 
@@ -29,15 +30,11 @@ GET https://api.obis.org/v3/occurrence?scientificname=Rhincodon%20typus&size=80
 
 ## Figures and sources
 
-Figures in the app are approximate and rounded for teaching. Check them before any real-world use:
-- Seafloor mapping: Seabed 2030 (https://seabed2030.org)
-- Protected ocean: IUCN Protected Planet (https://www.iucn.org)
-- Treaties: UN treaty records, UNFCCC, CBD (https://www.cbd.int/gbf)
-- Population and elevation for coastal cities: rounded public estimates, used only for the illustrative model.
+Figures are approximate and rounded for teaching. Check them before real-world use: Seabed 2030 (https://seabed2030.org), IUCN Protected Planet (https://www.iucn.org), UN treaty records, UNFCCC, CBD (https://www.cbd.int/gbf).
 
 ## Ethics and security
 
-- No API keys are needed. If a key is ever added, use an environment variable (`VITE_*`) and never commit it.
-- All user records are dummy or test data. No real personal data is collected.
-- User input is rendered by React as text. The code never uses innerHTML or dangerouslySetInnerHTML.
+- No API keys are needed.
+- All user records are dummy or test data.
+- Every user-entered value is escaped with `BI.esc()` before it is written into HTML.
 - Forms are validated on the client before saving.

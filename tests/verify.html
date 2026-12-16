@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benthic Intel: logic checks</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../css/oceanic.css" />
+    <style>.ok{color:#3DDC97}.bad{color:#EF476F}</style>
+  </head>
+  <body class="p-4">
+    <div class="container">
+      <h1 class="h3 bi-title">Benthic Intel: logic checks</h1>
+      <p class="bi-muted">These checks run the pure logic (formatters, validators, triage engine, sea-level model) in your browser. No Node.js is needed. Open this page directly, or through any static server.</p>
+      <div id="summary" class="fw-bold mb-3"></div>
+      <ul id="results" class="list-unstyled small"></ul>
+    </div>
+    <script src="../js/core/base.js"></script>
+    <script src="../js/core/format.js"></script>
+    <script src="../js/core/validators.js"></script>
+    <script src="../js/services/coastal-model.js"></script>
+    <script src="../js/services/triage-engine.js"></script>
+    <script src="verify.js"></script>
+  </body>
+</html>
